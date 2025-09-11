@@ -112,7 +112,9 @@ class DimacsImporter {
         assert(currentVertex.id > 0); assert(currentVertex.id <= vertexCount);
       }
       const auto conversionFactor = static_cast<double>(LatLng::PRECISION) / coordinatePrecision;
-      currentVertex.latLng = {conversionFactor * lat, conversionFactor * lng};
+      lat = static_cast<int>(conversionFactor * lat);
+      lng = static_cast<int>(conversionFactor * lng);
+      currentVertex.latLng = {lat, lng};
       return !coFile.eof();
     } else {
       return ++currentVertex.id <= vertexCount;
